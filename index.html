@@ -11,25 +11,25 @@
     <div class="card">
         <div class="search">
             <input type="text" placeholder="Enter City Name" spellcheck="false">
-            <button><img src="images/search.png"></button>
+            <button><img src="images/search.png" alt="Search"></button>
         </div>
         <div class="error">
             <p>Invalid City name</p>
         </div>
         <div class="weather">
-            <img src="images/rain.png" class="weather-icon">
+            <img src="images/clear.png" class="weather-icon" alt="Weather Icon">
             <h1 class="temp">22°C</h1>
             <h2 class="city">New York</h2>
             <div class="details">
                 <div class="col">
-                    <img src="images/humidity.png">
+                    <img src="images/humidity.png" alt="Humidity">
                     <div>
                         <p class="humidity">50%</p>
                         <p>Humidity</p>
                     </div>
                 </div>
                 <div class="col">
-                    <img src="images/wind.png">
+                    <img src="images/wind.png" alt="Wind">
                     <div>
                         <p class="wind">15 km/h</p>
                         <p>Wind Speed</p>
@@ -46,11 +46,11 @@
         const searchBox = document.querySelector(".search input");
         const searchBtn = document.querySelector(".search button");
         const weatherIcon = document.querySelector(".weather-icon");
-        const htmlElement = document.documentElement; // Target the <html> tag
+        const htmlElement = document.documentElement; 
 
         // Function to update background 
         function updateBackground(weatherCondition) {
-            const weatherClasses = ["weather-clear", "weather-clouds", "weather-rain", "weather-drizzle", "weather-snow", "weather-mist", "weather-thunderstorm"];
+            const weatherClasses = ["weather-clear", "weather-clouds", "weather-rain", "weather-drizzle", "weather-snow", "weather-mist"];
             htmlElement.classList.remove(...weatherClasses);
 
             const conditionMap = {
@@ -59,9 +59,9 @@
                 "Rain": "weather-rain",
                 "Drizzle": "weather-drizzle",
                 "Snow": "weather-snow",
-                "Mist": "weather-clouds", 
-                "Haze": "weather-clouds",
-                "Fog": "weather-clouds",
+                "Mist": "weather-mist",
+                "Haze": "weather-mist",
+                "Fog": "weather-mist",
                 "Thunderstorm": "weather-rain"
             };
 
@@ -88,18 +88,8 @@
 
                 const weatherCondition = data.weather[0].main;
 
-                // Update weather icon
-                const iconMap = {
-                    "Clear": "images/clear.png",
-                    "Clouds": "images/clouds.png",
-                    "Rain": "images/rain.png",
-                    "Drizzle": "images/drizzle.png",
-                    "Snow": "images/snow.png",
-                    "Mist": "images/mist.png",
-                    "Haze": "images/mist.png",
-                    "Fog": "images/mist.png"
-                };
-                weatherIcon.src = iconMap[weatherCondition] || "images/clear.png";
+                //  icon from OpenWeather (handles day/night)
+                weatherIcon.src = `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
 
                 // Update the background
                 updateBackground(weatherCondition);
