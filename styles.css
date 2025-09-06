@@ -1,35 +1,60 @@
-*{
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
 
+/* Base Setup */
+* {
     margin: 0;
     padding: 0;
     font-family: 'Poppins', sans-serif;
     box-sizing: border-box;
 }
 
-body{
-    background: #222;
+body {
+    background: #1a1a2e;
+    color: #fff;
+    overflow: hidden; 
 }
-.card{
+
+/* The Animated Background Container */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    transition: background 1.5s ease;
+    background-position: center;
+    background-size: cover;
+}
+
+/* The Glassmorphism Card */
+.card {
     width: 90%;
     max-width: 470px;
-    background: linear-gradient(135deg, #00feba, #5b548a);
-    color: #fff;
+    background: rgba(255, 255, 255, 0.1); 
     margin: 100px auto 0;
     border-radius: 20px;
     padding: 40px 35px;
     text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2); 
+    backdrop-filter: blur(15px); 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
-.search{
+
+/* Search Bar Styling */
+.search {
     width: 100%;
     display: flex;
     align-items: center;
-    justify-content:  space-between;
+    justify-content: space-between;
 }
-.search input{
+
+.search input {
     border: 0;
     outline: 0;
-    background: #ebfffc;
-    color: #555;
+    background: rgba(255, 255, 255, 0.2); /* Transparent input */
+    color: #fff;
     padding: 10px 25px;
     height: 60px;
     border-radius: 30px;
@@ -37,60 +62,106 @@ body{
     margin-right: 16px;
     font-size: 18px;
 }
+
+.search input::placeholder {
+    color: #ddd;
+}
+
 .search button {
     border: 0;
     outline: 0;
-    background: #ebfffc;
+    background: rgba(255, 255, 255, 0.2); /* Transparent button */
     border-radius: 50%;
     width: 60px;
     height: 60px;
     cursor: pointer;
+    transition: background 0.3s ease;
 }
-.search button img{
-    width: 16px;
 
+.search button:hover {
+    background: rgba(255, 255, 255, 0.3);
 }
-.weather-icon{
-    width: 170px;
-    margin-top: 30px;
+
+.search button img {
+    width: 16px;
 }
-.weather h1{
-    font-size: 80px;
-    font-weight: 500;
-}
-.weather h2{
-    font-size: 45px;
-    font-weight: 400;
-    margin-top: -10px;
-}
-.details{
+
+/* Weather Display Styling */
+.weather { display: none; }
+.weather-icon { width: 170px; margin-top: 30px; }
+.weather h1 { font-size: 80px; font-weight: 500; }
+.weather h2 { font-size: 45px; font-weight: 400; margin-top: -10px; }
+
+.details {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 20px;
     margin-top: 50px;
 }
-.col{
+
+.col {
     display: flex;
     align-items: center;
     text-align: left;
 }
-.col img{
-    width: 40px;
-    margin-right: 10px;
-}
-.humidity, .wind{
-    font-size: 28px;
-    margin-top: -6px;
 
+.col img { width: 40px; margin-right: 10px; }
+.humidity, .wind { font-size: 28px; margin-top: -6px; }
+.error { text-align: left; margin-left: 10px; font-size: 14px; margin-top: 10px; display: none; }
+
+
+/* ================================== */
+/* DYNAMIC BACKGROUND ANIMATIONS      */
+/* ================================== */
+
+/* Clear Sky */
+html.weather-clear body::before {
+    background: radial-gradient(circle at 20% 20%, #ffc107, transparent 40%),
+                radial-gradient(circle at 80% 70%, #87ceeb, transparent 40%);
+    animation: glow 20s linear infinite;
 }
-.weather{
-    display: none;
+
+/* Clouds Animation: Slow moving clouds */
+html.weather-clouds body::before {
+    background-image: url('https://www.transparenttextures.com/patterns/foggy-birds.png');
+    background-color: #465669;
+    animation: move-clouds 60s linear infinite;
 }
-.error{
-    text-align: left;
-    margin-left: 10px;
-    font-size: 14px;
-    margin-top: 10px;
-    display: none;
+
+/* Rain Animation: Falling streaks */
+html.weather-rain body::before, html.weather-drizzle body::before {
+    background-image: linear-gradient(0deg, transparent, rgba(255,255,255,0.1) 90%, transparent);
+    background-size: 100% 5px;
+    animation: rain-fall 0.3s linear infinite;
+}
+
+/* Snow Animation: Falling snowflakes */
+html.weather-snow body::before {
+    content: '❄️'; /* Use emoji as content */
+    font-size: 2em;
+    color: rgba(255, 255, 255, 0.8);
+    animation: snow-fall 15s linear infinite;
+    text-shadow: 0 0 5px #fff;
+}
+
+/* Keyframe Animations */
+@keyframes glow {
+    0% { transform: rotate(0deg) scale(1.2); opacity: 0.5; }
+    50% { transform: rotate(180deg) scale(1.5); opacity: 0.8; }
+    100% { transform: rotate(360deg) scale(1.2); opacity: 0.5; }
+}
+
+@keyframes move-clouds {
+    from { background-position: 0 0; }
+    to { background-position: 1000px 0; }
+}
+
+@keyframes rain-fall {
+    to { background-position: 0 100vh; }
+}
+
+@keyframes snow-fall {
+    from { transform: translateY(-10vh) translateX(0); }
+    to { transform: translateY(110vh) translateX(20px); }
 }
